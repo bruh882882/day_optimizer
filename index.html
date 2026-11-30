@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Time-Stress Optimizer — Оптимизатор дня студента</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header>
+    <div>
+      <h1>⏳ Time-Stress Optimizer</h1>
+      <p class="sub">Оптимизатор дня студента · «Ожидание vs Реальность» · минута за минутой</p>
+    </div>
+    <span id="modeBadge" class="badge">—</span>
+  </header>
+
+  <details class="settings">
+    <summary>⚙️ Настройки ИИ</summary>
+    <div class="settings-body">
+      <label>API-ключ (OpenAI-совместимый)<input type="password" id="apiKey" placeholder="sk-..."></label>
+      <label>URL эндпоинта (chat/completions)<input type="text" id="endpoint" value="https://api.openai.com/v1/chat/completions"></label>
+      <label>Модель<input type="text" id="model" value="gpt-4o-mini"></label>
+      <label>Seed для PRNG (пусто = случайно)<input type="text" id="seed" placeholder="например: 42"></label>
+      <div class="row">
+        <button id="saveSettingsBtn">💾 Сохранить настройки</button>
+        <button id="clearKeyBtn">🗑 Удалить ключ</button>
+      </div>
+      <p class="hint">Ключ хранится только в localStorage браузера и не отправляется никуда, кроме указанного эндпоинта.</p>
+    </div>
+  </details>
+
+  <section class="card">
+    <h2>1. Базовое состояние</h2>
+    <div class="sliders">
+      <div class="slider-row">
+        <label for="slSleep">Сон</label>
+        <input type="range" id="slSleep" min="0" max="12" step="0.5" value="8">
+        <output id="outSleep">8 ч</output>
+        <div class="hint">0–12 часов · меньше 6 ч = дебафф энергии ×1.5</div>
+      </div>
+      <div class="slider-row">
+        <label for="slHealth">Здоровье</label>
+        <input type="range" id="slHealth" min="0" max="100" step="1" value="80">
+        <output id="outHealth">80</output>
+        <div class="hint">0 = «болею» · 100 = «полностью бодр» · меньше 40 = риск задержки</div>
+      </div>
+      <div class="slider-row">
+        <label for="slStress">Стресс</label>
+        <input type="range" id="slStress" min="0" max="100" step="1" value="30">
+        <output id="outStress">30</output>
+        <div class="hint">0 = «полный дзен» · 100 = «на грани»</div>
+      </div>
+    </div>
+    <div class="presets">
+      <button class="preset" data-preset="normal">🧘 Обычный день<br><small style="opacity:.7">сон 8 ч, дзен</small></button>
+      <button class="preset" data-preset="deadline">🌙 Ночь перед дедлайном в МАИ<br><small style="opacity:.7">сон 3.5 ч, стресс</small></button>
+      <button class="preset" data-preset="sick">🤒 Болею + пробки<br><small style="opacity:.7">демо случайных задержек</small></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. Задачи</h2>
+    <label for="taskText">Свободный текст (описание дня)</label>
+    <textarea id="taskText" rows="5" placeholder="Например: «К первой паре в МАИ в 9:00, потом заскочить в МФЦ, потом дорога домой 40 минут, вечером сделать лабу по дискретке 60 минут»"></textarea>
+    <p class="hint">Парсер понимает ключевые слова: «лаба», «пара», «экзамен», «дорога», «МФЦ». С API-ключом текст разберёт ИИ.</p>
+    <div class="row" style="margin-top:14px">
+      <button id="simBtn" class="primary" style="flex:1 1 auto">⚡ Симулировать день</button>
+    </div>
+    <div id="notice" class="notice" hidden></div>
+    <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px">
+      <h3>Ручное добавление задачи (опционально)</h3>
+      <div class="row">
+        <input type="text" id="mTitle" placeholder="Название задачи">
+        <select id="mType">
+          <option value="cognitive">Умственная</option>
+          <option value="routine">Бытовая</option>
+          <option value="transit">Дорога</option>
+        </select>
+        <input type="number" id="mMinutes" min="1" value="60" placeholder="мин">
+        <button id="mAdd">+ Добавить</button>
+      </div>
+      <ul id="mList"></ul>
+    </div>
+  </section>
+
+  <section id="results" class="results" hidden>
+    <h2>3. Результаты</h2>
+    <div class="metrics" id="metrics"></div>
+    <div class="card">
+      <h3>Таймлайны (шкала времени дня)</h3>
+      <div class="tlabels"><b>Ожидание (план студента)</b><span id="tExpectedEnd"></span></div>
+      <div id="tExpected" class="tline"></div>
+      <div class="tlabels"><b>Реальность (прогноз)</b><span id="tRealityEnd"></span></div>
+      <div id="tReality" class="tline"></div>
+      <div id="tAxis" class="axis"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+    <div class="card">
+      <h3>Уровень усталости (%) по минутам · порог 80%</h3>
+      <svg id="fatigueChart" viewBox="0 0 1000 320" preserveAspectRatio="xMidYMid meet"></svg>
+    </div>
+    </section>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
