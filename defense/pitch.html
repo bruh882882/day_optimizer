@@ -122,6 +122,7 @@
       .slide,.slide[hidden]{position:relative;display:flex!important;width:1280px;height:720px;break-after:page;page-break-after:always}
       .slide:last-child{break-after:auto;page-break-after:auto}.toolbar,dialog,#exit-presentation{display:none!important}
     }
+    .slide h2,.slide h3,.slide .responsibility,.slide a,.slide .text-button{color:var(--ink)}
   </style>
 </head>
 <body>
@@ -172,10 +173,10 @@
             <h3>Описать день</h3><p>Задачи, сон, самочувствие и стресс.</p>
             <h3>Сравнить прогноз</h3><p>Увидеть дела после полуночи.</p>
             <h3>Изменить решение</h3><p>Перенести задачу и повторить расчёт.</p>
-            <a class="demo-link" href="../index.html" target="_blank" rel="noopener">Открыть приложение ↗</a>
+            <a class="demo-link" href="https://github.com/bruh882882/day_optimizer/tree/main" target="_blank" rel="noopener">Открыть проект ↗</a>
           </div>
         </div>
-        <footer class="footer"><span>Снимок предзащитного сценария. В опубликованном main сохраняются только настройки ИИ.</span><span class="page">03</span></footer>
+        <footer class="footer"><span>Учебный сценарий в локальном режиме. Сохраняются настройки ИИ, введённые задачи после перезагрузки не восстанавливаются.</span><span class="page">03</span></footer>
       </article>
 
       <article class="slide result-slide" aria-labelledby="title-4" hidden>
@@ -214,14 +215,14 @@
 <article class="slide survey-slide" aria-labelledby="title-6" hidden>
   <p class="eyebrow">Исследование пользователей</p>
   <h2 id="title-6">Что показал опрос 14 участников</h2>
-  <p class="subtitle">11 из 14 не выполнили планы минимум трижды за последние две недели</p>
+  <p class="subtitle">11 из 14 не выполнили планы минимум трижды за две недели перед опросом</p>
   <div class="survey-columns">
     <section><h3>Невыполненные планы за 2 недели</h3><div class="survey-row"><span>Ни разу</span><div class="survey-track"><i style="width:7.142857142857143%"></i></div><b>1 (7,1%)</b></div>
 <div class="survey-row"><span>1–2 раза</span><div class="survey-track"><i style="width:14.285714285714286%"></i></div><b>2 (14,3%)</b></div>
 <div class="survey-row"><span>3–5 раз</span><div class="survey-track"><i style="width:50%"></i></div><b>7 (50,0%)</b></div>
 <div class="survey-row"><span>Более 5 раз</span><div class="survey-track"><i style="width:28.571428571428573%"></i></div><b>4 (28,6%)</b></div>
 <div class="survey-row"><span>Не составляю план</span><div class="survey-track"><i style="width:0%"></i></div><b>0 (0,0%)</b></div></section>
-    <section><h3>Готовность использовать приложение</h3><div class="survey-row"><span>Да, регулярно</span><div class="survey-track"><i style="width:21.428571428571427%"></i></div><b>3 (21,4%)</b></div>
+    <section><h3>Интерес к приложению для планирования</h3><div class="survey-row"><span>Да, регулярно</span><div class="survey-track"><i style="width:21.428571428571427%"></i></div><b>3 (21,4%)</b></div>
 <div class="survey-row"><span>Перед загруженными днями</span><div class="survey-track"><i style="width:28.571428571428573%"></i></div><b>4 (28,6%)</b></div>
 <div class="survey-row"><span>Пока не уверен</span><div class="survey-track"><i style="width:21.428571428571427%"></i></div><b>3 (21,4%)</b></div>
 <div class="survey-row"><span>Скорее нет</span><div class="survey-track"><i style="width:14.285714285714286%"></i></div><b>2 (14,3%)</b></div>
@@ -234,11 +235,11 @@
         <p class="eyebrow">Команда и дальнейшая проверка</p>
         <h2 id="title-7">От прототипа к проверке пользы</h2>
         <div class="team">
-          <section><h3>Факира Степан Романович</h3><p class="group">М8О-104БВ-26</p><p class="responsibility">Пользовательская часть</p><p class="description">Опрос, постановка задач ИИ-ассистенту, участие в подготовке отчёта и защиты.</p></section>
+          <section><h3>Факира Степан Романович</h3><p class="group">М8О-104БВ-26</p><p class="responsibility">Пользовательская часть</p><p class="description">Опрос и анализ 14 ответов, проработка пользовательских сценариев с использованием ИИ, подготовка отчёта и презентации.</p></section>
           <section><h3>Ларионов Матвей Дмитриевич</h3><p class="group">М8О-103БВ-26</p><p class="responsibility">Техническая часть</p><p class="description">Агентные роли и скиллы, основа MVP, передача требований и модели между ролями.</p></section>
         </div>
         <div class="pilot">
-          <section><h3>Получены 14 ответов</h3><p>Результаты поддерживают актуальность задачи. Половина участников готова пользоваться приложением.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLScOLhHvArmE3FWwjZmjGUp8FLMRiGF6LDETeDY9LBPCwAMQmw/viewform" target="_blank" rel="noopener">Открыть анкету ↗</a></section>
+          <section><h3>Получены 14 ответов</h3><p>7 из 14 готовы пользоваться приложением для планирования дня.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLScOLhHvArmE3FWwjZmjGUp8FLMRiGF6LDETeDY9LBPCwAMQmw/viewform" target="_blank" rel="noopener">Открыть анкету ↗</a></section>
           <section><h3>Следом тест на 3–5 студентах</h3><p>Измерить, удаётся ли без подсказок заметить перегрузку и исправить план.</p></section>
         </div>
         <footer class="footer"><span>Для оценки пользы нужны наблюдения за работой с прототипом.</span><span class="page">07</span></footer>
