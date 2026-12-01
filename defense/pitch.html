@@ -88,6 +88,17 @@
     .pilot h3{font-size:26px;margin-bottom:8px}
     .pilot p{font-size:22px;line-height:1.35;color:var(--muted)}
     .pilot a{font-size:21px;display:inline-block;margin-top:12px;color:var(--purple)}
+
+    .survey-columns{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:30px}
+    .survey-columns h3{font-size:23px;margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--line);letter-spacing:-.3px}
+    .survey-row{display:grid;grid-template-columns:244px 1fr 100px;gap:10px;align-items:center;min-height:44px;font-size:19px;line-height:1.15}
+    .survey-row b{font-size:17px;text-align:right;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+    .survey-track{height:17px;background:#e6dfec;overflow:hidden}
+    .survey-track i{display:block;height:100%;background:var(--purple)}
+    .survey-columns section:last-child .survey-track i{background:var(--green)}
+    .survey-bottom{display:grid;grid-template-columns:1.2fr 1fr;gap:50px;border-top:1px solid var(--line);padding-top:20px;margin-top:28px}
+    .survey-bottom p{font-size:22px;line-height:1.35;color:var(--muted)}
+    .survey-bottom strong{color:var(--ink);font-weight:600}
     .toolbar{display:flex;align-items:center;justify-content:space-between;color:#e1dce7;font-size:14px;width:min(1280px,100%);height:40px;flex:none;gap:20px}
     .toolbar button{color:inherit;background:transparent;border:1px solid #766680;border-radius:6px;padding:8px 13px;font-size:14px}
     .toolbar button:hover{background:#3a2c46}
@@ -153,7 +164,7 @@
             <li>Подготовка к экзамену<span>100 мин</span></li>
           </ul>
         </div>
-        <footer class="footer"><span>Учебный пример. Гипотезу о привычках планирования проверяем опросом.</span><span class="page">02</span></footer>
+        <footer class="footer"><span>Учебный пример. В опросе 11 из 14 участников сообщили о частом невыполнении планов.</span><span class="page">02</span></footer>
       </article>
 
       <article class="slide" aria-labelledby="title-3" hidden>
@@ -168,7 +179,7 @@
             <a class="demo-link" href="../index.html" target="_blank" rel="noopener">Открыть приложение ↗</a>
           </div>
         </div>
-        <footer class="footer"><span>Снимок локального режима. План можно сохранить и восстановить после перезагрузки.</span><span class="page">03</span></footer>
+        <footer class="footer"><span>Снимок предзащитного сценария. В опубликованном main сохраняются только настройки ИИ.</span><span class="page">03</span></footer>
       </article>
 
       <article class="slide result-slide" aria-labelledby="title-4" hidden>
@@ -198,24 +209,43 @@
           <div><h3>QA-критик</h3><p>Крайние случаи и повторные проверки.</p></div>
         </div>
         <div class="checks-grid">
-          <section><h3>Проверено в браузере</h3><p>Перенос задачи и повторный расчёт.</p><p>Сохранение и восстановление плана.</p><p>Локальный расчёт после ошибки API.</p></section>
+          <section><h3>Проверено в браузере</h3><p>Перенос задачи и повторный расчёт.</p><p>Пустой ввод и сообщения об ошибках.</p><p>Локальный расчёт после ошибки API.</p></section>
           <section><h3>Внешний Context7 MCP</h3><p>Инструмент query-docs помог сверить правила localStorage по документации MDN.</p><button class="text-button" id="show-mcp" type="button">Посмотреть реальный вызов</button></section>
         </div>
-        <footer class="footer"><span>Свои SKILL.md и результаты проверок находятся в репозитории. Разбор API проверен на тестовом ответе.</span><span class="page">05</span></footer>
+        <footer class="footer"><span>Cline: разработка по скиллам. Codex: предзащитная проверка. Разбор API проверен на тестовом ответе.</span><span class="page">05</span></footer>
       </article>
 
-      <article class="slide" aria-labelledby="title-6" hidden>
+<article class="slide survey-slide" aria-labelledby="title-6" hidden>
+  <p class="eyebrow">Исследование пользователей</p>
+  <h2 id="title-6">Что показал опрос 14 участников</h2>
+  <p class="subtitle">11 из 14 не выполнили планы минимум трижды за последние две недели</p>
+  <div class="survey-columns">
+    <section><h3>Невыполненные планы за 2 недели</h3><div class="survey-row"><span>Ни разу</span><div class="survey-track"><i style="width:7.142857142857143%"></i></div><b>1 (7,1%)</b></div>
+<div class="survey-row"><span>1–2 раза</span><div class="survey-track"><i style="width:14.285714285714286%"></i></div><b>2 (14,3%)</b></div>
+<div class="survey-row"><span>3–5 раз</span><div class="survey-track"><i style="width:50%"></i></div><b>7 (50,0%)</b></div>
+<div class="survey-row"><span>Более 5 раз</span><div class="survey-track"><i style="width:28.571428571428573%"></i></div><b>4 (28,6%)</b></div>
+<div class="survey-row"><span>Не составляю план</span><div class="survey-track"><i style="width:0%"></i></div><b>0 (0,0%)</b></div></section>
+    <section><h3>Готовность использовать приложение</h3><div class="survey-row"><span>Да, регулярно</span><div class="survey-track"><i style="width:21.428571428571427%"></i></div><b>3 (21,4%)</b></div>
+<div class="survey-row"><span>Перед загруженными днями</span><div class="survey-track"><i style="width:28.571428571428573%"></i></div><b>4 (28,6%)</b></div>
+<div class="survey-row"><span>Пока не уверен</span><div class="survey-track"><i style="width:21.428571428571427%"></i></div><b>3 (21,4%)</b></div>
+<div class="survey-row"><span>Скорее нет</span><div class="survey-track"><i style="width:14.285714285714286%"></i></div><b>2 (14,3%)</b></div>
+<div class="survey-row"><span>Нет</span><div class="survey-track"><i style="width:14.285714285714286%"></i></div><b>2 (14,3%)</b></div></section>
+  </div>
+  <div class="survey-bottom"><p><strong>7 из 14 (50,0%)</strong> отметили нехватку сил или концентрации. Столько же указали, что дела занимают больше времени.</p><p><strong>Следующий шаг</strong><br>Проверить, помогает ли прототип заметить перегрузку и изменить план.</p></div>
+  <footer class="footer"><span>Источник: сводка Google Forms, 14 ответов на вопрос. Опрос о привычках и намерениях, удобство прототипа ещё не измеряли.</span><span class="page">06</span></footer>
+</article>
+      <article class="slide" aria-labelledby="title-7" hidden>
         <p class="eyebrow">Команда и дальнейшая проверка</p>
-        <h2 id="title-6">От прототипа к проверке пользы</h2>
+        <h2 id="title-7">От прототипа к проверке пользы</h2>
         <div class="team">
           <section><h3>Факира Степан Романович</h3><p class="group">М8О-104БВ-26</p><p class="responsibility">Пользовательская часть</p><p class="description">Опрос, постановка задач ИИ-ассистенту, участие в подготовке отчёта и защиты.</p></section>
           <section><h3>Ларионов Матвей Дмитриевич</h3><p class="group">М8О-103БВ-26</p><p class="responsibility">Техническая часть</p><p class="description">Агентные роли и скиллы, основа MVP, передача требований и модели между ролями.</p></section>
         </div>
         <div class="pilot">
-          <section><h3>Опрос опубликован</h3><p>Сбор ответов продолжается.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLScOLhHvArmE3FWwjZmjGUp8FLMRiGF6LDETeDY9LBPCwAMQmw/viewform" target="_blank" rel="noopener">Открыть анкету ↗</a></section>
+          <section><h3>Получены 14 ответов</h3><p>Результаты поддерживают актуальность задачи. Половина участников готова пользоваться приложением.</p><a href="https://docs.google.com/forms/d/e/1FAIpQLScOLhHvArmE3FWwjZmjGUp8FLMRiGF6LDETeDY9LBPCwAMQmw/viewform" target="_blank" rel="noopener">Открыть анкету ↗</a></section>
           <section><h3>Следом тест на 3–5 студентах</h3><p>Измерить, удаётся ли без подсказок заметить перегрузку и исправить план.</p></section>
         </div>
-        <footer class="footer"><span>Первых участников приглашаем через учебные группы перед зачётами.</span><span class="page">06</span></footer>
+        <footer class="footer"><span>Для оценки пользы нужны наблюдения за работой с прототипом.</span><span class="page">07</span></footer>
       </article>
     </div>
   </div>
@@ -240,11 +270,12 @@
   const mcpDialog = document.getElementById('mcp-dialog');
   const speakerNotes = [
     ['0:00–0:25. Степан', 'Представьте тему и команду. Главный вопрос проекта — как заранее увидеть, что план перегружен, и выбрать, что перенести. Объясните, что сегодня покажете работающий сценарий на учебном примере.', 'Иллюстрация обложки создана встроенным ImageGen. Концепция — бумажные задачи выходят за край ежедневника рядом с часами. Это художественная иллюстрация.'],
-    ['0:25–1:05. Степан', 'Опишите насыщенный день студента. В примере пять дел, при этом пара и вечерняя лабораторная привязаны ко времени. Важно объяснить решение, которое должен принять пользователь. Обобщения о реальных привычках проверяем опросом.', 'Источники — idea.md, spec.md и пресет overloaded в app.js.'],
-    ['1:05–2:05. Матвей', 'Откройте приложение. Работайте в локальном режиме с пустым ручным списком. Выберите «Перегруженный день» и нажмите «Симулировать день». Покажите финиш 01:50 и задачу после полуночи. Сохранение формы восстанавливает входные данные. Для результата нужно снова запустить расчёт.', 'Источники — рабочий интерфейс и review.md, раздел 5. Снимок приложения сделан при технической проверке.'],
-    ['2:05–3:25. Степан и Матвей', 'Степан поясняет решение пользователя — подготовку к экзамену можно перенести. Матвей удаляет последнее предложение «Подготовка к экзамену 100 минут.» и повторяет расчёт. Новый прогноз — 20:56. Оба расчёта используют одинаковое состояние. Значение 73% описывает трудоёмкость полностью завершённых дел. Точность на реальных днях потребует отдельной проверки.', 'Источники — app.js, пресет overloaded, функции simulate и expectedTimeline. Проверенные значения — 1550 и 1256 минут от начала суток.'],
-    ['3:25–4:15. Матвей', 'Кратко объясните передачу работы между агентными ролями через spec.md, math-model.md и review.md. Codex помог проверить API и сохранение. Context7 вернул правила браузерного хранения, поэтому сохранение проверяли с одного HTTP-адреса. При желании откройте подтверждение. Прямой вызов OpenAI из среды разработки получил HTTP 403. Успешный разбор ответа проверен на локальной имитации API.', 'Источники — .cline/skills/, review.md и снимок Context7 MCP.'],
-    ['4:15–5:00. Степан', 'Назовите личный вклад каждого. Подчеркните, что технический сценарий уже воспроизводится. Ответы на опрос собираются. Следующий шаг — наблюдать за 3–5 студентами без подсказок и измерять время перепланирования. Первые запуски можно предложить в учебных группах перед зачётами.', 'Источники — сведения участников, опубликованный опрос, defense/pilot.md.']
+    ['0:25–1:05. Степан', 'Опишите насыщенный день студента. В примере пять дел, при этом пара и вечерняя лабораторная привязаны ко времени. Важно объяснить решение, которое должен принять пользователь. В опросе 11 из 14 участников сообщили о невыполнении планов минимум трижды за две недели.', 'Источники — idea.md, spec.md и ручной учебный сценарий в app.js.'],
+    ['1:05–2:05. Матвей', 'Откройте приложение. Работайте в локальном режиме с пустым ручным списком. Укажите сон 6 часов, здоровье 70, стресс 55. Введите: «Пара в МАИ в 09:00 90 минут. Дорога домой 40 минут. Курсовая 100 минут. Вечером лаба по дискретке 60 минут. Подготовка к экзамену 100 минут.» Нажмите «Симулировать день». Покажите финиш 01:50 и задачу после полуночи. В публичном main 54617ee сохранение задач отсутствует, поэтому для сравнения нужно изменить текст и повторить расчёт.', 'Источники — рабочий интерфейс и review.md, раздел 5. Снимок приложения сделан при технической проверке.'],
+    ['2:05–3:25. Степан и Матвей', 'Степан поясняет решение пользователя — подготовку к экзамену можно перенести. Матвей удаляет последнее предложение «Подготовка к экзамену 100 минут.» и повторяет расчёт. Новый прогноз — 20:56. Оба расчёта используют одинаковое состояние. Значение 73% описывает трудоёмкость полностью завершённых дел. Точность на реальных днях потребует отдельной проверки.', 'Источники — app.js, ручной учебный сценарий, функции simulate и expectedTimeline. Проверенные значения — 1550 и 1256 минут от начала суток.'],
+    ['3:25–4:15. Матвей', 'Кратко объясните передачу работы между агентными ролями через spec.md, math-model.md и review.md. Cline использовали для исходной разработки по скиллам, Codex — для предзащитной проверки API и интерфейса. Context7 вернул правила браузерного хранения, что помогло уточнить ограничения сохранения настроек API. В опубликованном main план не сохраняется. При желании откройте подтверждение. Прямой вызов OpenAI из среды разработки получил HTTP 403. Успешный разбор ответа проверен на локальной имитации API.', 'Источники — .cline/skills/, review.md и снимок Context7 MCP.'],
+    ['4:15–4:40. Степан', 'В Google Forms получили 14 ответов. 11 участников не выполнили планы минимум трижды за две недели. По 7 человек отметили нехватку сил и недооценку времени. Готовность пользоваться приложением выразили 7 человек: 3 регулярно, 4 перед загруженными днями. Ещё 3 сомневаются, 4 ответили отрицательно. Это предварительная проверка проблемы. Опрос не измеряет удобство прототипа или точность модели. В вопросах 2 и 3 допускалось несколько ответов.', 'Источники — предоставленные командой снимки Google Forms от 01.12.2026, defense/survey-01.png и survey-02.png. Полная сводка — defense/survey-results.md. Все проценты рассчитаны от 14 ответов.'],
+    ['4:40–5:00. Степан', 'Назовите личный вклад каждого. Подчеркните, что технический сценарий уже воспроизводится. Сводка 14 ответов уже включена в отчёт и презентацию. Следующий шаг — наблюдать за 3–5 студентами без подсказок и измерять время перепланирования. Первые запуски можно предложить в учебных группах перед зачётами.', 'Источники — сведения участников, опубликованный опрос, defense/survey-results.md.']
   ];
   const taskLabels = ['Пара', '', 'Курсовая', 'Лаба', 'Подготовка'];
   const taskTypes = ['routine', 'transit', 'cognitive', 'cognitive', 'exam'];
@@ -286,7 +317,7 @@
     prev.disabled = current === 0;
     next.disabled = current === slides.length - 1;
     counter.textContent = (current + 1) + ' / ' + slides.length;
-    document.title = 'Time-Stress Optimizer — ' + (current + 1) + '/6';
+    document.title = 'Time-Stress Optimizer — ' + (current + 1) + '/' + slides.length;
     renderNotes();
     try { history.replaceState(null,'','#' + (current + 1)); } catch {}
   }
