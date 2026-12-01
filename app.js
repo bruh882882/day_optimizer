@@ -523,14 +523,14 @@ function drawChart(svg, series, axisStart, axisEnd, firstRed, dayEnd){
   const Y = f => pt + (1 - f / 100) * ph;
   let html = '';
   for (const f of [0, 25, 50, 75, 100]){
-    html += '<line x1="' + pl + '" y1="' + Y(f).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + Y(f).toFixed(1) + '" stroke="#2a3242" stroke-width="1"/>';
-    html += '<text x="' + (pl - 8) + '" y="' + (Y(f) + 4).toFixed(1) + '" fill="#9aa7b4" font-size="12" text-anchor="end">' + f + '%</text>';
+    html += '<line x1="' + pl + '" y1="' + Y(f).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + Y(f).toFixed(1) + '" stroke="#c9bed4" stroke-width="1"/>';
+    html += '<text x="' + (pl - 8) + '" y="' + (Y(f) + 4).toFixed(1) + '" fill="#6b6176" font-size="12" text-anchor="end">' + f + '%</text>';
   }
-  html += '<line x1="' + pl + '" y1="' + Y(80).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + Y(80).toFixed(1) + '" stroke="#f85149" stroke-width="1.6" stroke-dasharray="6 4"/>';
-  html += '<text x="' + (pl + 6) + '" y="' + (Y(80) - 6).toFixed(1) + '" fill="#f85149" font-size="12">порог 80%</text>';
+  html += '<line x1="' + pl + '" y1="' + Y(80).toFixed(1) + '" x2="' + (W - pr) + '" y2="' + Y(80).toFixed(1) + '" stroke="#df8f7a" stroke-width="1.6" stroke-dasharray="6 4"/>';
+  html += '<text x="' + (pl + 6) + '" y="' + (Y(80) - 6).toFixed(1) + '" fill="#a55340" font-size="12">порог 80%</text>';
   const dx = X(dayEnd);
-  html += '<line x1="' + dx.toFixed(1) + '" y1="' + pt + '" x2="' + dx.toFixed(1) + '" y2="' + (pt + ph) + '" stroke="#9aa7b4" stroke-width="1" stroke-dasharray="3 3"/>';
-  html += '<text x="' + (dx - 4).toFixed(1) + '" y="' + (pt + 12) + '" fill="#9aa7b4" font-size="11" text-anchor="end">00:00</text>';
+  html += '<line x1="' + dx.toFixed(1) + '" y1="' + pt + '" x2="' + dx.toFixed(1) + '" y2="' + (pt + ph) + '" stroke="#6b6176" stroke-width="1" stroke-dasharray="3 3"/>';
+  html += '<text x="' + (dx - 4).toFixed(1) + '" y="' + (pt + 12) + '" fill="#6b6176" font-size="11" text-anchor="end">00:00</text>';
 
   let line = '', area = '';
   const topY = Y(100).toFixed(1);
@@ -542,16 +542,16 @@ function drawChart(svg, series, axisStart, axisEnd, firstRed, dayEnd){
   if (series.length){
     const lx = X(series[series.length - 1].m).toFixed(1);
     area += ' L' + lx + ' ' + topY + ' Z';
-    html += '<path d="' + area + '" fill="#f85149" fill-opacity="0.12"/>';
-    html += '<path d="' + line + '" fill="none" stroke="#4f8cff" stroke-width="2.5" stroke-linejoin="round"/>';
+    html += '<path d="' + area + '" fill="#df8f7a" fill-opacity="0.18"/>';
+    html += '<path d="' + line + '" fill="none" stroke="#6b459d" stroke-width="2.5" stroke-linejoin="round"/>';
   }
   if (firstRed != null){
     const fx = X(firstRed).toFixed(1);
-    html += '<line x1="' + fx + '" y1="' + pt + '" x2="' + fx + '" y2="' + (pt + ph) + '" stroke="#d29922" stroke-width="1.5"/>';
+    html += '<line x1="' + fx + '" y1="' + pt + '" x2="' + fx + '" y2="' + (pt + ph) + '" stroke="#df8f7a" stroke-width="1.5"/>';
   }
   const axStep = axisTickStep(axisStart, axisEnd);
   for (let m = Math.ceil(axisStart / axStep) * axStep; m <= axisEnd; m += axStep){
-    html += '<text x="' + X(m).toFixed(1) + '" y="' + (H - 8) + '" fill="#9aa7b4" font-size="11" text-anchor="middle">' + toHHMM(m) + '</text>';
+    html += '<text x="' + X(m).toFixed(1) + '" y="' + (H - 8) + '" fill="#6b6176" font-size="11" text-anchor="middle">' + toHHMM(m) + '</text>';
   }
   svg.innerHTML = html;
 }
